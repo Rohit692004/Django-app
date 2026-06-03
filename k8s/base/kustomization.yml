@@ -1,6 +1,11 @@
-namespace: django-app-ns
 resources:
-  - namespace.yml
-  - deployment.yml
-  - service.yml
-  - ingress.yml
+- namespace.yml
+- deployment.yml
+- service.yml
+- ingress.yml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+images:
+- name: 127.0.0.1:5001/django-app:latest
+  newName: 127.0.0.1:5001/django-app
+  newTag: cdf51aa

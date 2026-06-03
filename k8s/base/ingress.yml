@@ -1,11 +1,11 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  namespace: django-app-ns
   name: django-app
+  namespace: django-app-ns
 spec:
   rules:
-    - host: django-app.example.com
+    - host: django-app.local
       http:
         paths:
           - path: /
