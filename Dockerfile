@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:3.12
 
 WORKDIR /app
 COPY requirements.txt .
@@ -21,4 +21,4 @@ CMD curl --fail http://localhost:8000/ || exit 1
 EXPOSE 8000
 
 # Run Django, forcing it to listen on all interfaces
-CMD ["gunicorn", "main.wsgi:application", "--bind", "0.0.0.0:8000"]
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "main.wsgi:application"]
