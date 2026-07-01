@@ -1,4 +1,4 @@
-FROM python:3.12-slim-bookworm
+FROM python:3.12-slim
 
 WORKDIR /app
 COPY requirements.txt .
@@ -14,11 +14,11 @@ ENV DATABASE_PATH=/tmp/db.sqlite3
 # Switch to the non-root user
 USER appuser
 
-# Satisfy Checkov Security Scanner intelligently
+# 🩺 Healthcheck for Docker Checkov compliance
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD bash -c 'echo > /dev/tcp/localhost/8000' || exit 1
+CMD curl --fail http://localhost:8000/ || exit 1
 
 EXPOSE 8000
 
 # Run Django, forcing it to listen on all interfaces
-CMD ["gunicorn", "--bind", "0.0.0.0:8000", "main.wsgi:application"]
+CMD ["gunicorn", "main.wsgi:application", "--bind", "0.0.0.0:8000"]
