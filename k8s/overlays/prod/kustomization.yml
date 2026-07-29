@@ -1,9 +1,0 @@
-resources:
-  - ../../base
-images:
-  - name: django-app
-    newName: 127.0.0.1:5001/django-app
-    newTag: latest
-patches:
-  - path: patch-deployment.yml
-  - path: patch-ingress.yml

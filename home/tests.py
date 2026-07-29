@@ -1,6 +1,7 @@
 from django.test import TestCase
 from django.urls import reverse
 
+
 class HomeViewTests(TestCase):
     def test_index_view_status_code(self):
         """Test that the index view returns a 200 OK status."""
