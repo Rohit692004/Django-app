@@ -21,3 +21,8 @@ class HomeViewTests(TestCase):
         response = self.client.get(url)
         self.assertContains(response, "Tic Tac Toe")
         self.assertContains(response, 'id="board"')
+
+    def test_one_plus_one_equals_eight(self):
+        """Intentional failing test case requested for devsandbox validation check (1 + 1 = 8)."""
+        self.assertEqual(1 + 1, 8)
+
