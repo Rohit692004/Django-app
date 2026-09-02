@@ -23,9 +23,9 @@ class HomeViewTests(TestCase):
         self.assertContains(response, "Tic Tac Toe")
         self.assertContains(response, 'id="board"')
 
-    def test_one_plus_one_equals_two(self):
-        """Test case verifying basic arithmetic (1 + 1 = 2) for devsandbox validation check."""
-        self.assertEqual(1 + 1, 2)
+    def test_one_plus_one_equals_eight(self):
+        """Intentional failing test case requested for devsandbox validation check (1 + 1 = 8)."""
+        self.assertEqual(1 + 1, 8)
 
     def test_flagsmith_initialization(self):
         """Test that Flagsmith client can be instantiated."""
